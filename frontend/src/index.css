@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #faf9f6;
+  --bg-secondary: #f4f3f0;
+  --bg-card: #ffffff;
+  --text-primary: #1a1915;
+  --text-secondary: #504b40;
+  --text-muted: #8f8a7b;
+  --accent: #d97706;
+  --accent-hover: #b45309;
+  --border: #e8e6df;
+  --shadow: 0 1px 3px rgba(26, 25, 21, 0.08), 0 1px 2px rgba(26, 25, 21, 0.04);
+  --shadow-md: 0 4px 6px rgba(26, 25, 21, 0.07), 0 2px 4px rgba(26, 25, 21, 0.05);
+  --shadow-lg: 0 10px 15px rgba(26, 25, 21, 0.1), 0 4px 6px rgba(26, 25, 21, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Plate editor styles */
+.plate-editor {
+  min-height: 300px;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--text-primary);
+}
+
+.plate-editor [data-slate-placeholder] {
+  color: var(--text-muted) !important;
+  font-style: italic;
+}
+
+.plate-editor h1 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; margin: 1rem 0 0.5rem; line-height: 1.3; }
+.plate-editor h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; margin: 1rem 0 0.5rem; }
+.plate-editor h3 { font-size: 1.25rem; font-weight: 600; margin: 0.75rem 0 0.5rem; }
+.plate-editor p { margin: 0.5rem 0; }
+.plate-editor ul { list-style: disc; padding-left: 1.5rem; margin: 0.5rem 0; }
+.plate-editor ol { list-style: decimal; padding-left: 1.5rem; margin: 0.5rem 0; }
+.plate-editor li { margin: 0.25rem 0; }
+.plate-editor blockquote {
+  border-left: 3px solid var(--accent);
+  padding: 0.5rem 1rem;
+  margin: 1rem 0;
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  border-radius: 0 6px 6px 0;
+  font-style: italic;
+}
+.plate-editor code {
+  background: var(--bg-secondary);
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875em;
+  color: var(--accent-hover);
+}
+.plate-editor pre {
+  background: #1a1915;
+  color: #f4f3f0;
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+.plate-editor pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.stagger-1 { animation-delay: 0.05s; opacity: 0; }
+.stagger-2 { animation-delay: 0.1s; opacity: 0; }
+.stagger-3 { animation-delay: 0.15s; opacity: 0; }
+.stagger-4 { animation-delay: 0.2s; opacity: 0; }
